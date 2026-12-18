@@ -1,0 +1,10 @@
+EigenGold smart contracts
+Copyright 2010-2026 Saxon Herschel Nicholls
+Licensed under BUSL-1.1 (LICENSE).
+
+Third-party code, installed as git submodules at the commits in lib.lock, keeps its own licence and notices:
+  forge-std: MIT or Apache-2.0 (https://github.com/foundry-rs/forge-std)
+  openzeppelin-contracts: MIT (https://github.com/OpenZeppelin/openzeppelin-contracts)
+  openzeppelin-contracts-upgradeable: MIT (https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable)
+  openzeppelin-contracts-v4: MIT (https://github.com/OpenZeppelin/openzeppelin-contracts)
+  openzeppelin-contracts-upgradeable-v4: MIT (https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable)

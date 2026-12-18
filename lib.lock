@@ -1,0 +1,5 @@
+forge-std https://github.com/foundry-rs/forge-std 77041d2ce690e692d6e03cc812b57d1ddaa4d505
+openzeppelin-contracts https://github.com/OpenZeppelin/openzeppelin-contracts fcbae5394ae8ad52d8e580a3477db99814b9d565
+openzeppelin-contracts-upgradeable https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable aa677e9d28ed78fc427ec47ba2baef2030c58e7c
+openzeppelin-contracts-v4 https://github.com/OpenZeppelin/openzeppelin-contracts fd81a96f01cc42ef1c9a5399364968d0e07e9e90
+openzeppelin-contracts-upgradeable-v4 https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable 3d4c0d5741b131c231e558d7a6213392ab3672a5

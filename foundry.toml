@@ -1,0 +1,53 @@
+# EigenGold contracts. Conventions follow crypto-deposit:
+# solc 0.8.26, cancun, via_ir, optimizer 200, bytecode_hash none, OZ v5.5.0.
+#
+# The vendored T-REX 4.1.6 (ERC-3643) and ONCHAINID 2.1.0 pin solc 0.8.17 and
+# OZ 4.9.3, so they build separately in trex/ (see trex/foundry.toml). Our code
+# talks to them through src/interfaces/ and tests deploy them from trex/out/.
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+bytecode_hash = "none"
+cbor_metadata = false
+auto_detect_remappings = false
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+]
+# The Registry (src/registry/Registry.sol) is compiled with few optimizer runs to keep it under the
+# EIP-170 size limit (24,576 bytes); everything else keeps 200 runs.
+additional_compiler_profiles = [{ name = "size", optimizer_runs = 1 }]
+compilation_restrictions = [{ paths = "src/registry/Registry.sol", optimizer_runs = 1 }, { paths = "src/exchange/VaultPoolKeeper.sol", optimizer_runs = 1 }]
+fs_permissions = [
+    { access = "read", path = "./test/data" },
+    { access = "read", path = "./trex/out" },
+    { access = "read", path = "./xaut_ref/out" },
+    { access = "read-write", path = "./deployments" },
+    { access = "read", path = "./script/config" },
+    { access = "read", path = "../analysis/data" },
+    { access = "read", path = "./script/pinned" },
+    { access = "read", path = "./out" },
+]
+
+[profile.ci]
+fuzz = { runs = 1000 }
+invariant = { runs = 256, depth = 64 }
+
+[fmt]
+line_length = 120
+
+[rpc_endpoints]
+local = "http://127.0.0.1:8545"
+local_base = "http://127.0.0.1:9045"
+local_sepolia = "http://127.0.0.1:8655"
+sepolia = "${SEPOLIA_RPC_URL}"
+base_sepolia = "${BASE_SEPOLIA_RPC_URL}"
